@@ -1,5 +1,8 @@
 name: CMake
 
+permissions:
+  contents: read
+  
 on:
   push:
     branches: 
@@ -25,10 +28,12 @@ jobs:
           - { os: windows-2022, platform_version: 2022,  boost_version: 1.79.0, toolset: msvc }
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
 
       - name: Install boost
-        uses: MarkusJx/install-boost@v2.4.1
+        uses: MarkusJx/install-boost@f9d34f6fe427b8f2ae424d7bf2a3ebccb0dae5a3 # v2.4.1
         id:   install-boost
         with:
           # Please update CONTIRBUTING.md if the version is changed
@@ -38,7 +43,7 @@ jobs:
           
       - name: Setup NuGet (Windows)
         if:   contains(matrix.cfg.os, 'windows')
-        uses: NuGet/setup-nuget@v1.1.1
+        uses: NuGet/setup-nuget@fd9fffd6ca4541cf4152a9565835ca1a88a6eb37 # v1.1.1
         with:
           nuget-version: '5.x'
         
@@ -53,7 +58,7 @@ jobs:
 
       - name: Configure CMake (Windows)
         if:   contains(matrix.cfg.os, 'windows')
-        run:  cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DBoost_LIBRARY_DIRS=${{env.BOOST_ROOT}}/lib -DNetDirect_HEADER_DIR=${{env.ND_INCLUDE}} -DNetDirect_LIBRARYDIR=${{env.ND_LIBRARY}}
+        run:  cmake -B "$env:GITHUB_WORKSPACE/build" -DCMAKE_BUILD_TYPE="$env:BUILD_TYPE" "-DBoost_LIBRARY_DIRS=$env:BOOST_ROOT/lib" "-DNetDirect_HEADER_DIR=$env:ND_INCLUDE" "-DNetDirect_LIBRARYDIR=$env:ND_LIBRARY"
         env:
           BOOST_ROOT: ${{steps.install-boost.outputs.BOOST_ROOT}}
           ND_INCLUDE: ${{github.workspace}}/objects/nuget/NetworkDirect.2.0.1/include
@@ -61,7 +66,7 @@ jobs:
 
       - name: Configure CMake (Linux)
         if:   contains(matrix.cfg.os, 'ubuntu')
-        run:  cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DBoost_LIBRARY_DIRS=${{env.BOOST_ROOT}}/lib -DVERBS_HEADER_DIR=${{env.VERBS_HEADER}} -DVERBS_LIB_DIR=${{env.VERBS_LIB}}
+        run:  cmake -B "$GITHUB_WORKSPACE/build" -DCMAKE_BUILD_TYPE="$BUILD_TYPE" "-DBoost_LIBRARY_DIRS=$BOOST_ROOT/lib" "-DVERBS_HEADER_DIR=$VERBS_HEADER" "-DVERBS_LIB_DIR=$VERBS_LIB"
         env:
           BOOST_ROOT: ${{steps.install-boost.outputs.BOOST_ROOT}}
           VERBS_HEADER: \"/usr/include/rdma /usr/include/infiniband\"
@@ -76,5 +81,4 @@ jobs:
         
       - name: Run UnitTests (Windows)
         if:   contains(matrix.cfg.os, 'windows')
-        run:  ${{github.workspace}}\build\unit_tests\${{env.BUILD_TYPE}}\easyrdma_unit_tests.exe      
-        
+        run:  ${{github.workspace}}\build\unit_tests\${{env.BUILD_TYPE}}\easyrdma_unit_tests.exe
