@@ -19,16 +19,14 @@ jobs:
     strategy:
       matrix:
         cfg: 
-          - { os: ubuntu-20.04, platform_version: 20.04, boost_version: 1.79.0 }
           - { os: ubuntu-22.04, platform_version: 22.04, boost_version: 1.79.0 }
-          - { os: windows-2019, platform_version: 2019,  boost_version: 1.79.0, toolset: msvc }
           - { os: windows-2022, platform_version: 2022,  boost_version: 1.79.0, toolset: msvc }
 
     steps:
       - uses: actions/checkout@v3
 
       - name: Install boost
-        uses: MarkusJx/install-boost@v2.4.1
+        uses: MarkusJx/install-boost@f9d34f6fe427b8f2ae424d7bf2a3ebccb0dae5a3 # v2.4.1
         id:   install-boost
         with:
           # Please update CONTIRBUTING.md if the version is changed
