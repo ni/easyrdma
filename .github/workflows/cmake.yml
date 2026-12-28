@@ -20,9 +20,9 @@ jobs:
       matrix:
         cfg: 
           - { os: ubuntu-22.04, platform_version: 22.04, boost_version: 1.79.0 }
-          - { os: ubuntu-22.04, platform_version: 22.04, boost_version: 1.79.0 }
+          - { os: ubuntu-24.04, platform_version: 24.04, boost_version: 1.79.0 }
           - { os: windows-2022, platform_version: 2022,  boost_version: 1.79.0, toolset: msvc }
-          - { os: windows-2022, platform_version: 2022,  boost_version: 1.79.0, toolset: msvc }
+          - { os: windows-2025, platform_version: 2025,  boost_version: 1.79.0, toolset: msvc }
 
     steps:
       - uses: actions/checkout@v3
