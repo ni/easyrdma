@@ -1,5 +1,8 @@
 name: CMake
 
+permissions:
+  contents: read
+  
 on:
   push:
     branches: 
@@ -76,5 +79,4 @@ jobs:
         
       - name: Run UnitTests (Windows)
         if:   contains(matrix.cfg.os, 'windows')
-        run:  ${{github.workspace}}\build\unit_tests\${{env.BUILD_TYPE}}\easyrdma_unit_tests.exe      
-        
+        run:  ${{github.workspace}}\build\unit_tests\${{env.BUILD_TYPE}}\easyrdma_unit_tests.exe
