@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Install boost
-        uses: MarkusJx/install-boost@v2.4.1
+        uses: MarkusJx/install-boost@f9d34f6fe427b8f2ae424d7bf2a3ebccb0dae5a3 # v2.4.1
         id:   install-boost
         with:
           # Please update CONTIRBUTING.md if the version is changed
